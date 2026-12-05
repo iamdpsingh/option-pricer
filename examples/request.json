@@ -1,0 +1,35 @@
+{
+  "schema_version": "fintech-request-v1",
+  "dataset_id": "original-synthetic-software-fixture-v1",
+  "as_of": "2026-12-01T12:00:00Z",
+  "knowledge_mode": "SYSTEM_KNOWN",
+  "records": [
+    {
+      "source_id": "synthetic-1",
+      "published_at": "2026-12-01T12:00:00Z",
+      "captured_at": "2026-12-01T12:00:00Z",
+      "rights": "synthetic",
+      "archived_publication_proven": false,
+      "payload_sha256": "84e041a801f942b39d2b07ea24d2eb46cba7a65855f3908834ef07d121008510",
+      "payload": {
+        "contract": "SYNTHETIC-CALL",
+        "style": "european",
+        "side": "call",
+        "currency": "USD",
+        "valuation_at": "2026-12-01T12:00:00Z",
+        "expiry_at": "2027-12-01T12:00:00Z",
+        "market_at": "2026-12-01T12:00:00Z",
+        "day_count": "ACT_365",
+        "spot": "100",
+        "strike": "100",
+        "rate": "0.05",
+        "dividend_yield": "0",
+        "volatility": "0.2",
+        "market_price": "10.450583572185565"
+      }
+    }
+  ],
+  "options": {
+    "method": "analytical"
+  }
+}

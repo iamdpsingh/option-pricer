@@ -1,6 +1,6 @@
 # Proposed contracts - Option Pricer
 
-Status: DRAFT, no executable SDK/API/schema adopted yet. Runtime implementation is NOT STARTED.
+Status: full product contract direction retained; the supported local v1 subset is adopted and documented in RUNTIME.md. Unsupported planned capabilities remain tracked gaps.
 
 Inputs: Versioned contract terms (style, payoff, strike, expiry, multiplier, exercise/settlement); spot/forward, rates/dividends and currency/day-count/compounding conventions; volatility surface or declared stochastic model parameters; timestamped market/calibration snapshots.
 

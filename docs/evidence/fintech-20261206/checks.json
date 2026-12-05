@@ -1,0 +1,242 @@
+{
+  "status": "PASS",
+  "project_id": "QSP-02",
+  "checks": [
+    {
+      "check": "cli",
+      "command": [
+        "uv",
+        "run",
+        "--locked",
+        "option-pricer",
+        "run",
+        "--file",
+        "examples/request.json",
+        "--policy",
+        "examples/policy.json",
+        "--principal",
+        "researcher"
+      ],
+      "exit_code": 0
+    },
+    {
+      "check": "export",
+      "command": [
+        "uv",
+        "export",
+        "--locked",
+        "--format",
+        "requirements.txt",
+        "--all-groups",
+        "--no-emit-project",
+        "--output-file",
+        "/Volumes/Work/Data Engineer Projects/YANTRIKA/.verification/fintech-final-20261206/QSP-02-requirements.txt"
+      ],
+      "exit_code": 0
+    },
+    {
+      "check": "audit",
+      "command": [
+        "uv",
+        "run",
+        "--locked",
+        "pip-audit",
+        "--disable-pip",
+        "--require-hashes",
+        "-r",
+        "/Volumes/Work/Data Engineer Projects/YANTRIKA/.verification/fintech-final-20261206/QSP-02-requirements.txt",
+        "--progress-spinner",
+        "off"
+      ],
+      "exit_code": 0
+    },
+    {
+      "check": "sync313",
+      "command": [
+        "uv",
+        "sync",
+        "--locked",
+        "--python",
+        "3.13"
+      ],
+      "exit_code": 0
+    },
+    {
+      "check": "wheel-env",
+      "command": [
+        "uv",
+        "venv",
+        "--python",
+        "3.12",
+        "/Volumes/Work/Data Engineer Projects/YANTRIKA/.verification/fintech-final-20261206/QSP-02-wheel"
+      ],
+      "exit_code": 0
+    },
+    {
+      "check": "wheel-install",
+      "command": [
+        "uv",
+        "pip",
+        "install",
+        "--python",
+        "/Volumes/Work/Data Engineer Projects/YANTRIKA/.verification/fintech-final-20261206/QSP-02-wheel/bin/python",
+        "/Volumes/Work/Data Engineer Projects/YANTRIKA/option-pricer/dist/option_pricer-0.1.0-py3-none-any.whl"
+      ],
+      "exit_code": 0
+    },
+    {
+      "check": "wheel-independent",
+      "command": [
+        "/Volumes/Work/Data Engineer Projects/YANTRIKA/.verification/fintech-final-20261206/QSP-02-wheel/bin/python",
+        "-c",
+        "import importlib,json,sys; from pathlib import Path; p=Path(sys.argv[1]); m=importlib.import_module(sys.argv[2]+\".boundary\"); r=m.execute(json.loads((p/\"examples/request.json\").read_text()),json.loads((p/\"examples/policy.json\").read_text()),\"researcher\"); assert r[\"data\"]; print(r[\"project_id\"],r[\"output_sha256\"])",
+        "/Volumes/Work/Data Engineer Projects/YANTRIKA/option-pricer",
+        "option_pricer"
+      ],
+      "cwd": "/Volumes/Work/Data Engineer Projects/YANTRIKA/.verification/fintech-final-20261206",
+      "exit_code": 0
+    },
+    {
+      "check": "format",
+      "command": [
+        "uv",
+        "run",
+        "--locked",
+        "ruff",
+        "format",
+        "."
+      ],
+      "exit_code": 0
+    },
+    {
+      "check": "tests312",
+      "command": [
+        "/Volumes/Work/Data Engineer Projects/YANTRIKA/option-pricer/.venv/bin/python",
+        "-m",
+        "pytest",
+        "--cov=option_pricer",
+        "--cov-report=term-missing",
+        "--cov-report=json:.local/fintech-coverage312.json",
+        "--cov-fail-under=90"
+      ],
+      "exit_code": 0
+    },
+    {
+      "check": "version313",
+      "command": [
+        "/Volumes/Work/Data Engineer Projects/YANTRIKA/.verification/fintech-final-20261206/QSP-02-real313/bin/python",
+        "-c",
+        "import sys; assert sys.version_info[:2]==(3,13);print(sys.version)"
+      ],
+      "exit_code": 0
+    },
+    {
+      "check": "tests313",
+      "command": [
+        "/Volumes/Work/Data Engineer Projects/YANTRIKA/.verification/fintech-final-20261206/QSP-02-real313/bin/python",
+        "-m",
+        "pytest",
+        "--cov=option_pricer",
+        "--cov-report=term-missing",
+        "--cov-report=json:.local/fintech-coverage313.json",
+        "--cov-fail-under=90"
+      ],
+      "exit_code": 0
+    },
+    {
+      "check": "docs",
+      "command": [
+        "python3",
+        "tools/validate_docs.py"
+      ],
+      "exit_code": 0
+    },
+    {
+      "check": "lint",
+      "command": [
+        "uv",
+        "run",
+        "--locked",
+        "ruff",
+        "check",
+        "."
+      ],
+      "exit_code": 0
+    },
+    {
+      "check": "format-check",
+      "command": [
+        "uv",
+        "run",
+        "--locked",
+        "ruff",
+        "format",
+        "--check",
+        "."
+      ],
+      "exit_code": 0
+    },
+    {
+      "check": "build",
+      "command": [
+        "uv",
+        "build",
+        "--no-build-isolation"
+      ],
+      "exit_code": 0
+    },
+    {
+      "check": "whitespace",
+      "command": [
+        "git",
+        "diff",
+        "--check"
+      ],
+      "exit_code": 0
+    },
+    {
+      "check": "explicit-isolated-build313",
+      "command": [
+        "uv",
+        "build",
+        "--python",
+        "3.13"
+      ],
+      "exit_code": 0
+    }
+  ],
+  "source_files": {
+    "src/option_pricer/__init__.py": "f18988c5139b8b43a9b0c5fac8d43a69e4ab347f244509a0b1911017a6391afb",
+    "src/option_pricer/__main__.py": "6da65ed907d18687243347385da8631199efc3450a9b5628b03ddfb3647978a7",
+    "src/option_pricer/boundary.py": "fe86fb74dc0a7885240b15d10880266e3cc9b5ca9a5b1cb9797fd109794a3177",
+    "src/option_pricer/engine.py": "9c1fbcef613843a84763a9a90fc7124ded54a34a9fea6ae449e0ea5047643a96",
+    "src/option_pricer/workspace.py": "9279dccdc98dfdb0545f4b8cc510002137e632d48fb16d4af39d522d9f451afe",
+    "tests/conftest.py": "51343b85578d8f51a88f920463f217d9d82d712767f43bbf02d7e7047c8cd17e",
+    "tests/test_boundary.py": "140475f1a77bf5e6c60e4ec6b10e2c090c0066cca34b8663afe158f75b845e20",
+    "tests/test_engine.py": "39ec72869585d53c66a3c698380253218481df9c2cc9078895b9f042eb6b7808",
+    "tests/test_workspace.py": "99e59b7a493b844b7a721df1bb916ff22e5d8a158249eb3ecd6f915d8a068695",
+    "schemas/options-v1.json": "afa5dbc61291dc231d59181b2d84d05a415f1f9f8facbf68a38b470c70f16be6",
+    "schemas/payload-v1.json": "27431cb5700ef972837a39ed2c5b75f10370859d72c2b32d739d91849092a25a",
+    "schemas/policy-v1.json": "ca3a02287e484aa8311b82adf6f6b25a3c107f9fadf273f89761458162828b4e",
+    "schemas/request-v1.json": "8bb40b3883a76a822e004629febe859de9a6d8f969ab48943ed5cf3ee5feee51",
+    "schemas/result-v1.json": "c4f3a222e4e41bbb99608c4e05de05115606068ccad0a7944a43b672ed1fd0bf",
+    "examples/MANIFEST.json": "41c5235dd7790e8e8f3dc8bf361d448f596fd7b3ce6371e22d7270c3fd175de0",
+    "examples/policy.json": "80936cb93b58ac58729256e59f39070e2d6471c43f91e642e6bbe152f27b5750",
+    "examples/request.json": "0db044c87fbd53054c30507a29b4ed374147268d4e6e3ffc3d2f6bcbeb3de25b",
+    "examples/workspace-policy.json": "c705879d8e6d8f955536e146a3f0f564668b9fff4b61795d92c4e72f63921790",
+    ".github/workflows/docs.yml": "e1ba460e184f53782144c73c5b2436e5ed66ed812404916b8cb85bf0b109c935",
+    ".github/workflows/runtime.yml": "3e809d3cf744e3110101047f774fe14bb6aa1807e6f349afa08f5cee7267c1d0",
+    "tools/validate_docs.py": "70ea1f29dfae7c1de90d7e2ddf4d0c2c0f863b480f05c063349e0f208b83e289",
+    "pyproject.toml": "eecc9c274ddab9fcf8f7500df0260de600be2db441cb1cd357c687293be5ce3c",
+    "uv.lock": "2060eab5a1a78505976da10534d7eefa576760ee75562da4a3c1de3e11192551",
+    "schemas/workspace-policy-v1.json": "6039139d6888ac5bf73af43154e9839c585231a16666524010079a1005988abe",
+    ".python-version": "7b55f8e67b5623c4bef3fa691288da9437d79d3aba156de48d481db32ac7d16d"
+  },
+  "source_tree_sha256": "25f3505d1e72f39c9921d484d2cccfcd9d53d421caa658215d3053257c6ffd31",
+  "coverage_py312": 92.90989660265879,
+  "coverage_py313": 92.90989660265879,
+  "matrix_note": "Initial uv-run invocation followed .python-version and reused Python3.12; retained previous-tests313.log is NOT Python3.13 evidence. Final explicit interpreter invocation and asserted version verify actual Python3.13.",
+  "base_commit": "2bb0405cc35b561d21415eceba88e06a42d28cec",
+  "tests_py312": 74,
+  "tests_py313": 74
+}

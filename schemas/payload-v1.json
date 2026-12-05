@@ -1,0 +1,108 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "contract": {
+      "maxLength": 120,
+      "minLength": 1,
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:/-]*$",
+      "title": "Contract",
+      "type": "string"
+    },
+    "style": {
+      "enum": [
+        "european",
+        "american"
+      ],
+      "title": "Style",
+      "type": "string"
+    },
+    "side": {
+      "enum": [
+        "call",
+        "put"
+      ],
+      "title": "Side",
+      "type": "string"
+    },
+    "currency": {
+      "pattern": "^[A-Z]{3}$",
+      "title": "Currency",
+      "type": "string"
+    },
+    "valuation_at": {
+      "title": "Valuation At",
+      "type": "string"
+    },
+    "expiry_at": {
+      "title": "Expiry At",
+      "type": "string"
+    },
+    "market_at": {
+      "title": "Market At",
+      "type": "string"
+    },
+    "day_count": {
+      "const": "ACT_365",
+      "title": "Day Count",
+      "type": "string"
+    },
+    "spot": {
+      "gt": 0,
+      "title": "Spot",
+      "type": "string"
+    },
+    "strike": {
+      "gt": 0,
+      "title": "Strike",
+      "type": "string"
+    },
+    "rate": {
+      "ge": -1,
+      "le": 1,
+      "title": "Rate",
+      "type": "string"
+    },
+    "dividend_yield": {
+      "ge": -1,
+      "le": 1,
+      "title": "Dividend Yield",
+      "type": "string"
+    },
+    "volatility": {
+      "ge": 0,
+      "le": 5,
+      "title": "Volatility",
+      "type": "string"
+    },
+    "market_price": {
+      "anyOf": [
+        {
+          "ge": 0,
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Market Price"
+    }
+  },
+  "required": [
+    "contract",
+    "style",
+    "side",
+    "currency",
+    "valuation_at",
+    "expiry_at",
+    "market_at",
+    "day_count",
+    "spot",
+    "strike",
+    "rate",
+    "dividend_yield",
+    "volatility"
+  ],
+  "title": "Contract",
+  "type": "object"
+}

@@ -1,0 +1,50 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "method": {
+      "default": "analytical",
+      "enum": [
+        "analytical",
+        "binomial",
+        "monte_carlo"
+      ],
+      "title": "Method",
+      "type": "string"
+    },
+    "tree_steps": {
+      "default": 400,
+      "maximum": 1500,
+      "minimum": 1,
+      "title": "Tree Steps",
+      "type": "integer"
+    },
+    "mc_paths": {
+      "default": 20000,
+      "maximum": 200000,
+      "minimum": 100,
+      "title": "Mc Paths",
+      "type": "integer"
+    },
+    "seed": {
+      "default": 7,
+      "maximum": 2147483647,
+      "minimum": 0,
+      "title": "Seed",
+      "type": "integer"
+    },
+    "max_market_age_seconds": {
+      "default": 3600,
+      "maximum": 2678400,
+      "minimum": 0,
+      "title": "Max Market Age Seconds",
+      "type": "integer"
+    },
+    "implied_volatility": {
+      "default": true,
+      "title": "Implied Volatility",
+      "type": "boolean"
+    }
+  },
+  "title": "Options",
+  "type": "object"
+}
