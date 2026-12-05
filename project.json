@@ -22,7 +22,9 @@
   "first_task": "Define a versioned European vanilla contract and implement analytical prices plus an independent parity/boundary/finite-difference reference suite.",
   "remote_url": "https://github.com/iamdpsingh/option-pricer",
   "local_path": "/Volumes/Work/Data Engineer Projects/YANTRIKA/option-pricer",
-  "implementation_status": "NOT_STARTED",
+  "implementation_status": "IN_PROGRESS",
   "integration_status": "PLANNED",
-  "plan": "docs/planning/standalone-quant-projects.md#qsp-02"
+  "plan": "docs/planning/standalone-quant-projects.md#qsp-02",
+  "component_id": 93,
+  "runtime_milestone": "OFFLINE_DOMAIN_AND_WORKSPACE"
 }
