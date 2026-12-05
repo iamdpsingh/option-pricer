@@ -1,0 +1,28 @@
+{
+  "id": "QSP-02",
+  "repository_name": "option-pricer",
+  "name": "Option Pricer",
+  "related_component_ids": [
+    28,
+    27,
+    25,
+    80
+  ],
+  "purpose": "Build a standalone derivatives pricing and risk-analysis product with explicitly scoped model assumptions and reusable pricing interfaces.",
+  "inputs": "Versioned contract terms (style, payoff, strike, expiry, multiplier, exercise/settlement); spot/forward, rates/dividends and currency/day-count/compounding conventions; volatility surface or declared stochastic model parameters; timestamped market/calibration snapshots.",
+  "outputs": "Model-labeled price, Greeks, implied volatility, scenario/sensitivity grids and calibration residuals, with units, conventions, convergence/error diagnostics, provenance and reproducible model artifacts.",
+  "core": "Start with independently verified European vanilla analytical pricing and bracketed implied-volatility inversion. Expand through an explicitly tested tree/PDE/Monte Carlo path for supported exercise/payoff types, then calibrated surfaces and scenario comparison. Model scope must be explicit; unsupported American/path-dependent products cannot silently use European assumptions.",
+  "failure": "Reject inconsistent units/dates/currencies, negative time-to-expiry, invalid quotes, arbitrage-bound violations, unbracketed implied volatility and failed calibration/convergence. Handle zero-expiry/zero-volatility limits explicitly; unstable Greeks and stale source inputs must remain visible.",
+  "acceptance": [
+    "Analytical reference values, put-call parity, monotonicity/convexity and no-arbitrage bounds pass predeclared tolerances over normal and boundary cases.",
+    "Finite-difference Greeks independently agree where differentiable; tree/Monte Carlo convergence and error estimates are reported rather than hidden.",
+    "Price-to-implied-volatility round trips use independent brackets and reject impossible prices; initial/final calibration data and residuals are preserved.",
+    "A contract style/model/convention mismatch or future/stale quote cannot produce an unlabeled valid price."
+  ],
+  "first_task": "Define a versioned European vanilla contract and implement analytical prices plus an independent parity/boundary/finite-difference reference suite.",
+  "remote_url": "https://github.com/iamdpsingh/option-pricer",
+  "local_path": "/Volumes/Work/Data Engineer Projects/YANTRIKA/option-pricer",
+  "implementation_status": "NOT_STARTED",
+  "integration_status": "PLANNED",
+  "plan": "docs/planning/standalone-quant-projects.md#qsp-02"
+}
