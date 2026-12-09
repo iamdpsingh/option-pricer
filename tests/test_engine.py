@@ -170,3 +170,29 @@ def test_query_cutoff_cannot_backdate_knowledge_at_valuation(sample, policy):
         calculate(sample, policy)
     record["archived_publication_proven"] = True
     assert calculate(sample, policy)["valuations"][0]["valuation_at"] == "2026-12-01T12:00:00Z"
+
+
+def test_crr_retains_nonzero_move_when_exponential_rounds_to_one():
+    from option_pricer.engine import binomial
+
+    # A tiny positive volatility previously made u == d and raised ZeroDivisionError.
+    assert binomial(100, 90, 0, 0, 1e-18, 1, "call", "european", 100) == pytest.approx(
+        10, abs=1e-11
+    )
+
+
+def test_sparse_payoffs_cannot_publish_degenerate_interval(sample, policy):
+    sample["options"].update(method="monte_carlo", mc_paths=100)
+    sample["records"][0]["payload"].update(strike="300", volatility="0.2", market_price=None)
+    out = calculate(sample, policy)["valuations"][0]["greeks_or_convergence"]
+    assert out["nonzero_antithetic_pairs"] == 0
+    assert out["approximate_95_interval"] is None
+    assert out["interval_status"] == "INSUFFICIENT_PAYOFF_VARIATION"
+
+
+def test_deterministic_payoffs_report_exact_simulation_interval(sample, policy):
+    sample["options"].update(method="monte_carlo", mc_paths=100)
+    sample["records"][0]["payload"].update(volatility="0", market_price=None)
+    out = calculate(sample, policy)["valuations"][0]["greeks_or_convergence"]
+    assert out["approximate_95_interval"] == pytest.approx([4.8770575499286] * 2)
+    assert out["interval_status"] == "DETERMINISTIC"
