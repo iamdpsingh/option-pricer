@@ -142,8 +142,8 @@ def binomial(spot, strike, rate, dividend, volatility, years, side, style, steps
         return analytical(spot, strike, rate, dividend, volatility, years, side)["price"]
     dt = years / steps
     log_up = volatility * math.sqrt(dt)
-    up, down = math.exp(log_up), math.exp(-log_up)
-    probability = (math.exp((rate - dividend) * dt) - down) / (up - down)
+    # Algebraically equivalent CRR formula, without subtracting numbers near one.
+    probability = math.expm1((rate - dividend) * dt + log_up) / math.expm1(2 * log_up)
     if not 0 <= probability <= 1:
         raise ValueError("CRR probability outside [0,1]; refine grid or change model")
     sign = 1 if side == "call" else -1
@@ -176,10 +176,23 @@ def monte_carlo(spot, strike, rate, dividend, volatility, years, side, paths, se
         pair_means.append((a + b) * discount / 2)
     mean = statistics.mean(pair_means)
     stderr = statistics.stdev(pair_means) / math.sqrt(len(pair_means))
+    nonzero = sum(value > 0 for value in pair_means)
+    deterministic = years == 0 or volatility == 0
+    interval_available = deterministic or (nonzero >= 30 and stderr > 0)
     return {
         "price": mean,
         "standard_error": stderr,
-        "approximate_95_interval": [mean - 1.96 * stderr, mean + 1.96 * stderr],
+        "nonzero_antithetic_pairs": nonzero,
+        "interval_status": (
+            "DETERMINISTIC"
+            if deterministic
+            else "APPROXIMATE"
+            if interval_available
+            else "INSUFFICIENT_PAYOFF_VARIATION"
+        ),
+        "approximate_95_interval": (
+            [max(0.0, mean - 1.96 * stderr), mean + 1.96 * stderr] if interval_available else None
+        ),
         "independent_antithetic_pairs": len(pair_means),
         "paths": paths,
         "seed": seed,
